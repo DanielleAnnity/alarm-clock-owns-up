@@ -6,16 +6,15 @@ Writes one line to /output/entry.txt (OUTPUT_DIR changes the folder for local ru
 import os
 from pathlib import Path
 
-SET_FOR = "6:30 P.M."
 CONFESSION = (
-    f"You set me for {SET_FOR} I noticed at midnight, but you looked so peaceful. "
-    "I figured I'd tell you in the morning."
+    "Sorry. At seven I hit snooze on myself, just to see what you see in it. Wow. "
+    "Your boss rang at nine. I snoozed him too."
 )
 
 
 def in_clock_voice(text: str) -> bool:
-    """The clock speaks as "I" to "you" and saves its confession for the last word."""
-    return " me " in text and " you " in text and text.endswith("in the morning.")
+    """The clock says "I" to "you", owns up to the snooze, and saves the worst for last."""
+    return "I hit snooze on myself" in text and " you " in text and text.endswith("him too.")
 
 
 def main() -> None:
